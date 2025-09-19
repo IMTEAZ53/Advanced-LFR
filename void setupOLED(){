@@ -1,0 +1,19 @@
+void setupOLED(){
+  if(!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)){
+    while(1);
+  }
+  display.clearDisplay();
+  display.setTextSize(1);
+  display.setTextColor(SSD1306_WHITE);
+  display.setCursor(0,0);
+  display.println("Line Follower Ready");
+  display.display();
+  delay(1000);
+}
+
+void showPosition(int pos){
+  display.clearDisplay();
+  display.setCursor(0,0);
+  display.print("Line Pos: "); display.println(pos);
+  display.display();
+}
